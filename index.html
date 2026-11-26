@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alat Bantu Ubah/Isi Biodata Diri (tidak resmi) · SSCASN</title>
+<meta name="description" content="Alat bantu tidak resmi untuk mengisi Form Perubahan Biodata SSCASN dengan satu klik. Data diproses di browser Anda.">
+<style>
+ *{box-sizing:border-box}
+ :root{--biru:#1b7ab3;--merah:#e5484d;--pink:#fff1f1;--hijau:#3aa76d;--garis:#dfe5ea;--teks:#1d2733;--abu:#6b7a89}
+ body{font:15px/1.5 "Segoe UI",Arial,sans-serif;color:var(--teks);background:#eef2f5;margin:0;padding:24px 14px 60px}
+ .wadah{max-width:1180px;margin:0 auto}
+ .atas{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+ .atas h1{font-size:20px;margin:0}.atas p{margin:2px 0 0;color:var(--abu);font-size:14px}
+ .tidakresmi{background:#fff8e1;border-left:4px solid #f0b400;padding:10px 14px;border-radius:8px;font-size:14px;margin-bottom:16px}
+ .kartu{background:#fff;border-radius:14px;box-shadow:0 1px 10px rgba(20,40,60,.07);padding:22px 26px;border-top:4px solid var(--biru)}
+ .kepala{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--garis);padding-bottom:14px;margin-bottom:18px}
+ .kepala h3{margin:0;font-size:20px;display:flex;align-items:center;gap:10px}
+ .ikonkotak{width:32px;height:32px;border-radius:8px;background:#e6f1f9;display:inline-flex;align-items:center;justify-content:center}
+ .tag{font-size:12px;font-weight:400;color:var(--abu);margin-left:6px}
+ .wajib{color:var(--abu);font-size:14px}.req{color:var(--merah);font-weight:700}
+ .pasfoto{border:1px solid var(--garis);border-radius:12px;padding:16px 18px;display:flex;gap:18px;align-items:center;margin-bottom:20px;background:#fafbfc}
+ .pasfoto .foto{width:84px;height:110px;border:2px dashed #c4ced8;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#9aa8b5;font-size:12px;text-align:center}
+ .pasfoto b{display:block}.pasfoto p{margin:4px 0 0;color:var(--abu);font-size:14px}
+ .grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px}
+ @media(max-width:820px){.grid2{grid-template-columns:1fr}}
+ .kolom{margin-bottom:14px}
+ .kolom>label{display:block;font-weight:600;font-size:14px;margin:0 0 6px 6px}
+ .kolom.kosong>label{color:var(--merah)}
+ input[type=text],select,textarea{width:100%;padding:10px 14px;border:1px solid #cdd6de;border-radius:9px;font:inherit;font-size:15px;background:#fff;color:var(--teks)}
+ textarea{min-height:76px;resize:vertical}
+ input:disabled,select:disabled{background:#eef2f6;color:#7a8794;border-color:#dde3e8}
+ .kolom.kosong input,.kolom.kosong select,.kolom.kosong textarea{border-color:var(--merah);background:var(--pink)}
+ .kolom.isi input:not(:disabled),.kolom.isi select:not(:disabled),.kolom.isi textarea{border-color:var(--hijau)}
+ .bantu{display:block;font-style:italic;color:var(--abu);font-size:12.5px;margin:5px 0 0 2px}
+ .galat{display:block;font-style:italic;color:var(--merah);font-size:12.5px;margin:5px 0 0 2px}
+ .pemisah{border:0;border-top:1px dashed #cfd7de;margin:10px 0 22px}
+ .sub{border:1px solid var(--garis);border-radius:12px;padding:18px 22px 6px;margin-bottom:22px}
+ .sub h4{margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--garis);color:var(--biru);font-size:15px;letter-spacing:.4px;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+ .sub .kolom>label{margin-left:6px}
+ .gabung{display:flex;gap:8px}.gabung select{width:150px;flex:none}
+ .cek{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;margin:-4px 0 14px 4px}
+ .tombolbar{display:flex;justify-content:flex-end;gap:12px;margin-top:6px}
+ .btn{border-radius:9px;padding:11px 22px;font:600 15px "Segoe UI",Arial,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+ .btn2{background:#f1f4f7;border:1px solid #d5dde4;color:#3b4855}.btn1{background:var(--biru);border:1px solid var(--biru);color:#fff}
+ #hasil{display:none;margin-top:22px}
+ .seret{background:#eef5fb;border:2px dashed var(--biru);border-radius:12px;padding:18px;text-align:center;margin:8px 0 18px}
+ .tombolfav{display:inline-block;background:#1e8449;color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:9px;font-size:16px;cursor:grab}
+ .seret small{display:block;color:var(--abu);margin-top:8px}
+ table{border-collapse:collapse;width:100%;margin:6px 0 16px;font-size:14px} th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid #e6eaee}
+ th{width:210px;color:var(--abu);font-weight:600}
+ kbd{background:#eef1f4;border:1px solid #cfd6dd;border-radius:4px;padding:1px 6px;font-size:13px}
+ details{background:#f7f9fb;border-radius:10px;padding:10px 14px;margin:10px 0} summary{cursor:pointer;font-weight:600}
+ #kodeUrl{width:100%;height:80px;font:12px Consolas,monospace;margin-top:8px}
+ button.salin{margin-top:6px;padding:6px 14px;border:1px solid var(--biru);background:#fff;color:var(--biru);border-radius:6px;cursor:pointer}
+ ol li{margin:5px 0}
+ .atas{align-items:flex-start}
+ .pengantar{background:#e8f2fa;border-left:4px solid var(--biru);border-radius:8px;padding:10px 14px;margin:0 0 14px;font-size:14px;color:#1d3a50}
+ .tidakresmi ul{margin:0;padding-left:20px} .tidakresmi li{margin:4px 0}
+ .setuju{margin:4px 0 14px;padding:10px 14px;border:1px solid var(--garis);border-radius:9px;background:#fafbfc;font-size:14px}
+ .setuju label{cursor:pointer} .setuju input{margin:0 8px 0 0;vertical-align:-2px} .setuju a{color:var(--biru)}
+ .setuju.kosong{border-color:var(--merah);background:var(--pink)}
+ .info ul.ketentuan li{margin:6px 0}
+ .versi{font-size:13px;color:var(--abu);text-align:right;line-height:1.6}
+ .versi a,.sumber a,.info a,footer a{color:var(--biru)}
+ .langkah3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 14px}
+ @media(max-width:820px){.langkah3{grid-template-columns:1fr}.versi{text-align:left}}
+ .langkah3>div{background:#fff;border-radius:12px;padding:14px 16px 14px 56px;position:relative;box-shadow:0 1px 6px rgba(20,40,60,.06)}
+ .langkah3 span{position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--biru);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+ .langkah3 b{display:block;font-size:14.5px}.langkah3 small{color:var(--abu);font-size:13px}
+ .peringatan{background:#fdecea;border-left:4px solid var(--merah);border-radius:8px;padding:10px 14px;margin:14px 0 0;text-align:left;font-size:14px;color:#5a1f1c}
+ .carapakai{background:#fff;border-radius:12px;box-shadow:0 1px 6px rgba(20,40,60,.06);padding:14px 18px 6px;margin:0 0 18px}
+ .cp-kepala{font-size:14px;color:var(--abu);border-bottom:1px solid var(--garis);padding-bottom:10px;margin-bottom:10px}
+ .cp-kepala b{color:var(--teks);font-size:16px}
+ .cp-kolom{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:18px}
+ @media(max-width:900px){.cp-kolom{grid-template-columns:1fr}}
+ .cp-kolom h3{font-size:15px;margin:4px 0 6px;display:flex;align-items:center;gap:8px}
+ .cp-kolom h3 small{font-weight:400;color:var(--abu)}
+ .cp-kolom h3 span{width:24px;height:24px;border-radius:50%;background:var(--biru);color:#fff;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+ .cp-kolom ol{margin:0 0 8px;padding-left:22px;font-size:14px} .cp-kolom li{margin:4px 0}
+ .cp-opsional{border-top:1px dashed #d5dde5;margin:4px 0 8px;padding-top:8px}
+ .cp-opsional h3{font-size:15px;margin:4px 0 6px;display:flex;align-items:center;gap:8px}
+ .cp-opsional h3 span{width:24px;height:24px;border-radius:50%;background:#8a96a3;color:#fff;font-size:16px;display:inline-flex;align-items:center;justify-content:center}
+ .cp-opsional ul{margin:0 0 8px;padding-left:22px;font-size:14px} .cp-opsional li{margin:4px 0}
+ .vidtut{background:#fff;border-radius:12px;box-shadow:0 1px 6px rgba(20,40,60,.06);padding:14px 18px 16px;margin:0 0 18px}
+ .vidtut video{display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:0 auto;border-radius:8px;background:#000}
+ .ops{font-size:13.5px;background:#f4f7fa;border-left:3px solid #8a96a3;border-radius:6px;padding:8px 12px;margin:6px 0 14px}
+ .tidakresmi .tegas{margin-top:8px;font-weight:600;color:#8a4b00}
+ .tidakresmi .sumber{margin-top:6px}
+ .status{border-radius:8px;padding:9px 14px;font-size:14px;margin:-6px 0 16px}
+ .status.belum{background:#fdecea;border-left:4px solid var(--merah)}
+ .status.lulus{background:#e8f6ee;border-left:4px solid var(--hijau)}
+ .kartu.info{margin-top:18px;border-top-color:#9fb3c4}
+ .info h2{font-size:17px;margin:22px 0 10px;color:var(--teks)} .info h2:first-child{margin-top:0}
+ .info ul{margin:0;padding-left:20px} .info li{margin:5px 0}
+ .info details p{margin:8px 0 2px;color:#33414e}
+ .info details{margin:8px 0}
+ table.arti th{width:280px}
+ .kecil{font-size:13.5px;color:var(--abu);margin-top:14px}
+ #lihatKode{max-height:460px;overflow:auto;background:#0f1b26;color:#d6e2ec;padding:14px;border-radius:8px;font:12px/1.5 Consolas,monospace;white-space:pre}
+ footer{text-align:center;color:var(--abu);font-size:13px;margin:22px 0 0}
+</style></head><body><div class="wadah">
+
+<div class="atas">
+ <div><h1>Alat Bantu Ubah/Isi Biodata Diri</h1>
+  <p>Alat bantu tidak resmi untuk mengisi Form Perubahan Biodata di SSCASN dengan sekali klik.</p></div>
+ <div class="versi">Versi 1.0.1-20261126 · dibuat oleh <a href="https://github.com/dobrevbruh" target="_blank" rel="noopener">dobrevbruh</a><br>
+  <a href="https://github.com/dobrevbruh/bantu-ubah-isi-biodata-diri" target="_blank" rel="noopener">Kode sumber di GitHub</a> · Lisensi MIT</div>
+</div>
+
+<div class="pengantar">Dibuat setelah berkali-kali mendapat pesan "Sesi Habis" saat menyimpan biodata di SSCASN. Tombol ini mengisi form dalam hitungan detik tanpa salah kolom,
+ dan menampilkan jawaban asli server saat Simpan Biodata ditekan, supaya penyebab kegagalannya bisa diketahui dan dilaporkan.</div>
+
+<div class="tidakresmi">
+ <ul>
+  <li>Hanya untuk laptop/PC (Edge atau Chrome).</li>
+  <li>Alat bantu ini <b>tidak resmi dan tidak berafiliasi dengan BKN</b>.</li>
+  <li><b>Bukan situs SSCASN</b> dan <b>tidak menyimpan apa pun</b> ke akun Anda.</li>
+  <li>Data yang Anda ketik <b>hanya diproses di browser ini</b>, <b>tidak dikirim ke mana pun</b>, dan <b>tidak disimpan di server mana pun</b>.
+   Data hanya tersimpan di tombol favorit/bookmark di browser Anda, jadi hapus tombol itu setelah selesai.</li>
+  <li><b>Waspada salinan palsu:</b> alat ini hanya diterbitkan oleh dobrevbruh di <a href="https://dobrevbruh.github.io/bantu-ubah-isi-biodata-diri/"><b>dobrevbruh.github.io/bantu-ubah-isi-biodata-diri</b></a> dan <b>tidak pernah meminta</b> NIK, password, CAPTCHA, atau kode MFA/OTP.</li>
+ </ul>
+</div>
+
+<!-- STATUS UJI: ubah baris di bawah ini setiap kali tombol diuji ulang di situs SSCASN asli -->
+<div class="status lulus"><b>Status uji:</b> sudah diuji di situs SSCASN asli per 26 November 2026.</div>
+
+<div class="carapakai">
+ <div class="cp-kepala"><b>Cara pakai</b> · Yang dibutuhkan: laptop/PC dengan Edge atau Chrome, dan akun SSCASN yang sudah bisa login. Tidak ada yang perlu diunduh atau dipasang.</div>
+ <div class="cp-kolom">
+  <div><h3><span>A</span>Membuat tombol <small>(cukup sekali)</small></h3>
+   <ol>
+    <li>Isi form di bawah sesuai data Anda.</li>
+    <li>Centang persetujuan <a href="#ketentuan">Ketentuan penggunaan</a>, klik <b>Buat Tombol</b>, lalu periksa tabel "Data yang akan diisi".</li>
+    <li>Tampilkan bar Favorit/Bookmark dengan <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>.</li>
+    <li>Seret tombol hijau <b>Bantu Ubah Biodata Diri</b> ke bar Favorit/Bookmark.</li>
+   </ol></div>
+  <div><h3><span>B</span>Mengisi biodata di SSCASN</h3>
+   <ol start="5">
+    <li><b>Buka tab baru</b>, lalu login di daftar-sscasn.bkn.go.id seperti biasa.</li>
+    <li>Buka <b>Profile</b>, tab <b>Biodata Diri</b>, lalu klik <b>Ubah Biodata Diri</b> untuk masuk mode ubah. Pastikan SSCASN hanya terbuka di satu tab dan satu perangkat. Kalau langkah ini terlewat, tombol favorit/bookmark akan masuk mode ubah otomatis.</li>
+    <li>Klik <b>Bantu Ubah Biodata Diri</b> di bar Favorit/Bookmark, tunggu panel di kanan bawah menulis "Semua kolom terisi".</li>
+    <li>Periksa isiannya, lalu klik <b>Simpan Biodata</b> secara manual.</li>
+    <li>Baca hasilnya di panel (lihat "Arti pesan di panel" di bawah).</li>
+   </ol></div>
+  <div><h3><span>C</span>Setelah selesai</h3>
+   <ol start="10">
+    <li>Hapus tombol (klik kanan di bar Favorit/Bookmark "Bantu Ubah Biodata Diri" → Hapus), karena berisi data pribadi Anda.</li>
+    <li>Isi <b>Riwayat Pendidikan</b> secara manual. Alat ini tidak mengisi bagian tersebut.</li>
+   </ol></div>
+ </div>
+ <div class="cp-opsional"><h3><span>+</span>Opsional</h3>
+  <ul>
+   <li>Saat mengisi form, kalau browser menawarkan untuk menyimpan alamat atau isian form, pilih <b>Jangan/Tidak</b>, supaya data tidak tersimpan di browser.</li>
+   <li>Setelah tombol masuk ke bar Favorit/Bookmark, klik <b>Atur Ulang</b> untuk mengosongkan form di halaman ini. Kotak "Tombol Anda sudah siap" akan ikut hilang, tetapi tombol di bar Favorit/Bookmark tidak ikut terhapus dan tetap bisa dipakai, karena data Anda sudah tersimpan di dalam tombol itu sejak <b>Buat Tombol</b> diklik.</li>
+  </ul></div>
+</div>
+
+<div class="vidtut" id="video">
+ <div class="cp-kepala"><b>Video tutorial</b> · sekitar 1,5 menit, tanpa suara. Memakai data contoh; tampilan SSCASN di dalamnya adalah ilustrasi.</div>
+ <video controls preload="none" playsinline poster="tutorial.jpg" src="tutorial.mp4"></video>
+</div>
+
+
+<div class="kartu">
+ <div class="kepala">
+  <h3><span class="ikonkotak"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1b7ab3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></span>
+   Form Perubahan Biodata <span class="tag">(susunan sama dengan form di SSCASN)</span></h3>
+  <span class="wajib">Tanda <span class="req">*</span> wajib diisi</span>
+ </div>
+
+ <form id="f" novalidate autocomplete="off">
+ <div class="pasfoto"><div class="foto">Pasfoto<br>3x4</div>
+  <div><b>Pasfoto Resmi Terbaru</b><p>Pasfoto diunggah langsung di SSCASN (format PNG, JPG, JPEG, maksimal 500 KB). Tombol ini tidak mengubah pasfoto.</p></div></div>
+
+ <div class="grid2">
+  <div class="kolom"><label>Nama Sesuai Ijazah Tanpa Gelar <span class="req">*</span></label>
+   <input type="text" disabled placeholder="Tidak diubah (mengikuti isian di akun)"></div>
+  <div class="kolom"><label>Nama Inputan Pembuatan Akun (KTP)</label>
+   <input type="text" disabled placeholder="Dari data akun"></div>
+
+  <div class="kolom" data-wajib><label>Gelar Depan Ijazah <span class="req">*</span></label>
+   <input type="text" id="gelarDepan" maxlength="20" placeholder="Contoh: dr. / - jika tidak ada">
+   <span class="bantu">Isi dengan <b>-</b> bila tidak memiliki gelar depan</span>
+   <span class="bantu">Gelar hanya berupa singkatan (contoh: dr., Dr., Prof.) tidak perlu dipanjangkan. Tidak perlu menuliskan nama lengkap ataupun nama pendidikan.</span></div>
+  <div class="kolom" data-wajib><label>Gelar Belakang Ijazah <span class="req">*</span></label>
+   <input type="text" id="gelarBelakang" maxlength="40" placeholder="Contoh: S.Kom / - jika tidak ada">
+   <span class="bantu">Isi dengan <b>-</b> bila tidak memiliki gelar belakang</span>
+   <span class="bantu">Gelar hanya berupa singkatan (contoh: S.Kom, A.md, S.E., S.Farm) tidak perlu dipanjangkan. Tidak perlu menuliskan nama lengkap ataupun nama pendidikan.</span></div>
+
+  <div class="kolom"><label>Tempat Lahir Ijazah <span class="req">*</span></label>
+   <input type="text" disabled placeholder="Tidak diubah (mengikuti isian di akun)"></div>
+  <div class="kolom"><label>Tempat Lahir KTP <span class="req">*</span></label>
+   <input type="text" disabled placeholder="Tidak diubah (mengikuti isian di akun)"></div>
+
+  <div class="kolom"><label>Tanggal Lahir Ijazah <span class="req">*</span></label>
+   <input type="text" disabled placeholder="Tidak diubah (mengikuti isian di akun)">
+   <span class="bantu">Harap diperhatikan kembali penginputan Tanggal Lahir sesuai Ijazah Anda, dikarenakan tanggal lahir ini yang akan digunakan sebagai penetapan Nomor Induk Pegawai jika lulus nanti</span></div>
+  <div class="kolom"><label>Tanggal Lahir KTP</label>
+   <input type="text" disabled placeholder="Dari data akun"></div>
+
+  <div class="kolom" data-wajib><label>Jenis Disabilitas <span class="req">*</span></label>
+   <select id="jenisDisabilitas"><option value="" selected disabled>Pilih Jenis Disabilitas</option><option value="Non Disabilitas">Non Disabilitas</option>
+    <option value="__sendiri">Penyandang disabilitas (pilih manual di SSCASN)</option></select>
+   <span class="bantu">Penyandang disabilitas memilih jenisnya dan mengisi Link Video Disabilitas langsung di SSCASN.</span></div>
+ </div>
+
+ <hr class="pemisah">
+
+ <div class="grid2">
+  <div class="sub">
+   <h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1b7ab3" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Data Pribadi</h4>
+   <div class="kolom" data-wajib><label>Agama <span class="req">*</span></label>
+    <select id="agama"><option value="" selected disabled>Pilih Agama</option><option value="1">Islam</option><option value="2">Kristen</option>
+     <option value="3">Katholik</option><option value="4">Hindu</option><option value="5">Buddha</option><option value="6">Konghucu</option>
+     <option value="7">Kepercayaan Terhadap Tuhan YME</option></select></div>
+   <div class="kolom" data-wajib><label>Status Perkawinan <span class="req">*</span></label>
+    <select id="statusPerkawinan"><option value="" selected disabled>Pilih Status</option><option value="0">Belum Kawin</option>
+     <option value="1">Kawin</option><option value="2">Janda / Duda</option></select></div>
+   <div class="kolom"><label>Jenis Kelamin <span class="req">*</span></label>
+    <select disabled><option>Tidak diubah (dari data akun)</option></select></div>
+  </div>
+
+  <div class="sub">
+   <h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1b7ab3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>Kontak Informasi</h4>
+   <div class="grid2" style="gap:0 16px">
+    <div class="kolom" data-wajib data-angka><label>No. Telepon <span class="req">*</span></label>
+     <input type="text" id="noTelp" maxlength="13" inputmode="numeric" placeholder="02112345678">
+     <span class="bantu">Hanya angka, maks. 13 karakter</span></div>
+    <div class="kolom" data-angka><label>No. Ponsel <span class="req">*</span></label>
+     <input type="text" id="noHp" maxlength="13" inputmode="numeric" placeholder="08123456789">
+     <span class="bantu">Hanya angka, maks. 13 karakter</span></div>
+   </div>
+   <div class="kolom"><label>Email <span class="req">*</span></label>
+    <input type="text" disabled placeholder="Tidak diubah (dari data akun)"></div>
+  </div>
+ </div>
+
+ <div class="grid2">
+  <div class="sub">
+   <h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1b7ab3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Alamat KTP</h4>
+   <div class="kolom" data-wajib data-alamat><label>Alamat sesuai KTP <span class="req">*</span></label>
+    <textarea id="alamatKtp" maxlength="200" placeholder="Tuliskan jalan, RT/RW..."></textarea></div>
+   <div class="kolom"><label>Provinsi <span class="req">*</span></label>
+    <select disabled><option>Sesuai data Dukcapil di akun</option></select>
+    <span class="bantu">Provinsi KTP sudah divalidasi Dukcapil dan tidak dapat diubah.</span></div>
+   <div class="kolom"><label>Kab / Kota <span class="req">*</span></label>
+    <select disabled><option>Sesuai data Dukcapil di akun</option></select>
+    <span class="bantu">Kabupaten/Kota KTP sudah divalidasi Dukcapil dan tidak dapat diubah.</span></div>
+   <div class="kolom" data-alamat><label>Kecamatan</label>
+    <input type="text" id="ktpKecamatan" maxlength="100" placeholder="Ketik nama kecamatan KTP, mis. MENTENG">
+    <span class="bantu">Jika tidak ada dalam daftar, tombol mengisinya di kolom manual.</span></div>
+   <div class="kolom" data-alamat><label>Kelurahan / Desa</label>
+    <input type="text" id="ktpKelurahan" maxlength="100" placeholder="Ketik nama kelurahan/desa KTP, mis. GONDANGDIA">
+    <span class="bantu">Jika tidak ada dalam daftar, tombol mengisinya di kolom manual.</span></div>
+  </div>
+
+  <div class="sub">
+   <h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1b7ab3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Alamat Domisili</h4>
+   <label class="cek"><input type="checkbox" id="samaKtp"> Sama dengan alamat KTP</label>
+   <div id="domisiliBlok">
+    <div class="kolom" data-wajib data-alamat data-dom><label>Alamat Domisili <span class="req">*</span></label>
+     <textarea id="alamatDomisili" maxlength="200" placeholder="Alamat domisili saat ini..."></textarea></div>
+    <div class="kolom"><label>Negara Domisili <span class="req">*</span></label>
+     <select id="negaraDomisili"><option value="P" selected>Dalam Negeri</option></select>
+     <span class="bantu">Domisili luar negeri diisi langsung di SSCASN.</span></div>
+    <div class="kolom" data-wajib data-alamat data-dom><label>Provinsi / Negara <span class="req">*</span></label>
+     <input type="text" id="domProvinsi" maxlength="100" placeholder="Ketik provinsi domisili, mis. JAWA TENGAH"></div>
+    <div class="kolom" data-wajib data-alamat data-dom><label>Kab / Kota <span class="req">*</span></label>
+     <div class="gabung"><select id="domKabJenis"><option value="KAB">Kabupaten</option><option value="KOTA">Kota</option></select>
+      <input type="text" id="domKabNama" maxlength="100" placeholder="Nama saja, mis. SEMARANG"></div></div>
+    <div class="kolom" data-alamat><label>Kecamatan</label>
+     <input type="text" id="domKecamatan" maxlength="100" placeholder="Ketik nama kecamatan domisili">
+     <span class="bantu">Jika tidak ada dalam daftar, tombol mengisinya di kolom manual.</span></div>
+    <div class="kolom" data-alamat><label>Kelurahan / Desa</label>
+     <input type="text" id="domKelurahan" maxlength="100" placeholder="Ketik nama kelurahan/desa domisili">
+     <span class="bantu">Jika tidak ada dalam daftar, tombol mengisinya di kolom manual.</span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="setuju" id="kotakSetuju"><label><input type="checkbox" id="setujuKetentuan"> Telah membaca dan menyetujui
+  <a href="#ketentuan">Ketentuan penggunaan dan penafian</a>.</label></div>
+ <div class="tombolbar">
+  <button type="reset" class="btn btn2">Atur Ulang</button>
+  <button type="submit" class="btn btn1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Buat Tombol</button>
+ </div>
+ </form>
+
+ <section id="hasil">
+  <hr class="pemisah">
+  <h3 style="margin:0 0 6px;font-size:18px">Tombol Anda sudah siap</h3>
+  <div class="seret">
+   <a class="tombolfav" id="bm" href="#" onclick="alert('Jangan diklik di sini. Seret tombol ini ke bar Favorit/Bookmark.');return false;">Bantu Ubah Biodata Diri</a>
+   <small>Tampilkan bar Favorit/Bookmark (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>), lalu seret tombol hijau ini ke sana.</small>
+   <div class="peringatan"><b>&#9888; Penting:</b> setelah biodata berhasil tersimpan dan terupdate, dan sebelum membagikan apa pun dari browser ini,
+    hapus favorit/bookmark <b>"Bantu Ubah Biodata Diri"</b> (klik kanan di bar Favorit/Bookmark <b>"Bantu Ubah Biodata Diri"</b> &rarr; <b>Hapus</b>). Tombol ini berisi data pribadi Anda,
+    jadi jangan pernah membagikannya ke orang lain.</div>
+  </div>
+  <b>Cara pakai</b>
+  <ol>
+   <li>Buka tab baru, login SSCASN, buka halaman <b>Profile</b>, lalu klik <b>Ubah Biodata Diri</b> untuk masuk mode ubah (kalau terlewat, tombol favorit/bookmark akan masuk mode ubah otomatis). Pastikan SSCASN tidak terbuka di tab atau perangkat lain.</li>
+   <li>Klik <b>Bantu Ubah Biodata Diri</b> di bar Favorit/Bookmark, tunggu panel di kanan bawah menulis "Semua kolom terisi".</li>
+   <li>Periksa isiannya, lalu klik <b>Simpan Biodata</b> secara manual. Panel akan menampilkan jawaban server.</li>
+   <li>Setelah berhasil, hapus favorit/bookmark tersebut (klik kanan di bar Favorit/Bookmark "Bantu Ubah Biodata Diri" → Hapus) karena berisi data pribadi Anda.</li>
+  </ol>
+  <p class="ops"><b>Opsional:</b> setelah tombol masuk ke bar Favorit/Bookmark, Anda boleh klik <b>Atur Ulang</b> untuk mengosongkan form. Kotak ini akan ikut hilang, tetapi tombol di bar Favorit/Bookmark tidak ikut terhapus dan tetap bisa dipakai. Petunjuk lengkap ada di Cara pakai di atas.</p>
+  <b>Data yang akan diisi</b>
+  <table id="ringkas"></table>
+  <details><summary>Tombol tidak bisa diseret?</summary>
+   <ol><li>Klik <b>Salin</b>.</li><li>Buka pengelola Favorit/Bookmark (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd>), lalu tambahkan favorit/bookmark baru.</li>
+   <li>Nama: <code>Bantu Ubah Biodata Diri</code>, URL: tempel, lalu simpan.</li></ol>
+   <textarea id="kodeUrl" readonly></textarea><br><button type="button" class="salin" id="btnSalin">Salin</button>
+  </details>
+  <p style="font-size:13.5px;color:#6b7a89">Jangan bagikan tombol yang sudah jadi ke orang lain karena berisi data Anda. Bagikan halaman ini saja.
+  Bila BKN mengubah tampilan halaman Profile, tombol ini bisa berhenti bekerja; panel akan memberi tahu, dan sisanya bisa diisi manual.</p>
+ </section>
+</div>
+<div class="kartu info">
+ <h2 id="ketentuan">Ketentuan penggunaan dan penafian</h2>
+ <ul class="ketentuan">
+  <li>Alat ini disediakan apa adanya, tanpa jaminan apa pun, termasuk jaminan bahwa alat berfungsi, bebas kesalahan, atau sesuai dengan ketentuan SSCASN.</li>
+  <li>Seluruh risiko penggunaan ditanggung pengguna. Pengguna wajib memeriksa setiap isian sebelum menekan Simpan Biodata; kebenaran data yang tersimpan di SSCASN sepenuhnya tanggung jawab pengguna.</li>
+  <li>Pembuat tidak bertanggung jawab atas kerugian apa pun yang timbul dari penggunaan alat ini, termasuk data yang salah tersimpan, kegagalan pendaftaran, maupun tindakan penyelenggara seleksi terhadap akun pengguna.</li>
+  <li>Alat ini hanya boleh dipakai untuk mengisi data pribadi milik penggunanya. Dilarang memakainya untuk mengisi data orang lain tanpa persetujuan, untuk jasa berbayar atau joki pendaftaran, atau untuk mengakali sistem keamanan SSCASN.</li>
+  <li>Salinan atau versi ubahan yang beredar di luar tautan yang diterbitkan pembuat bukan tanggung jawab pembuat.</li>
+  <li>Pembuat dapat mengubah atau menghentikan alat ini kapan saja, termasuk atas permintaan BKN.</li>
+  <li>Dengan membuat tombol, pengguna dianggap telah membaca dan menyetujui ketentuan ini.</li>
+ </ul>
+
+ <h2>Sebaiknya isi manual saja bila Anda…</h2>
+ <ul>
+  <li>Memakai HP atau tablet. Tombol favorit/bookmark seperti ini hanya berjalan di Edge atau Chrome di laptop/PC.</li>
+  <li>Penyandang disabilitas. Ada isian tambahan (jenis disabilitas dan link video) yang harus diisi langsung di SSCASN.</li>
+  <li>Berdomisili di luar negeri. Alat ini hanya mengisi domisili dalam negeri.</li>
+  <li>Memakai komputer warnet atau komputer bersama. Tombol menyimpan alamat dan nomor HP Anda di Favorit/Bookmark browser itu.</li>
+ </ul>
+
+ <h2>Pertanyaan umum</h2>
+ <details><summary>Apakah ini dari BKN atau resmi?</summary>
+  <p>Bukan. Ini alat bantu buatan perorangan, tidak berafiliasi dengan BKN. Untuk masalah akun atau pendaftaran, hubungi helpdesk resmi SSCASN di helpdesk-sscasn.bkn.go.id.</p></details>
+ <details><summary>Apakah data yang diketik dikirim ke pembuat alat ini?</summary>
+  <p>Tidak. Halaman ini tidak punya server, tidak memakai analitik, dan tidak memuat apa pun dari situs lain. Data Anda hanya dipakai untuk membuat tombol di browser Anda, dan hanya tersimpan di dalam tombol favorit/bookmark itu.
+  Jika fitur sinkronisasi Edge/Chrome aktif (login akun Microsoft/Google di browser), favorit/bookmark ikut tersalin ke akun tersebut; karena itu hapus tombolnya setelah selesai.
+  Anda bisa membuktikannya: lihat bagian "Cara memeriksa keamanannya" di bawah.</p></details>
+ <details><summary>Apakah tombol ini menekan Simpan Biodata?</summary>
+  <p>Tidak. Tombol hanya mengisi kolom-kolom form. Pemeriksaan dan klik Simpan Biodata tetap Anda lakukan secara manual.</p></details>
+ <details><summary>Apakah akun SSCASN bisa bermasalah?</summary>
+  <p>Kebijakan BKN tentang alat bantu seperti ini tidak diketahui. Tombol ini hanya mengisi kolom yang sama dengan yang biasa Anda isi manual, dan daftar wilayahnya dimuat oleh SSCASN seperti saat Anda memilih dropdown.
+  Meski begitu, tidak ada jaminan. Keputusan memakainya ada di tangan Anda.</p></details>
+ <details><summary>Kenapa harus diseret ke bar Favorit/Bookmark?</summary>
+  <p>Karena tombol harus dijalankan langsung di halaman Profile SSCASN, setelah Anda login. Cara paling sederhana untuk itu adalah tombol di bar Favorit/Bookmark.</p></details>
+ <details><summary>Kenapa tidak bisa langsung diklik di halaman ini?</summary>
+  <p>Tombol hanya bekerja di halaman Profile SSCASN. Kalau diklik di sini, tidak ada form yang bisa diisi.</p></details>
+ <details><summary>Bagaimana kalau tombolnya berhenti bekerja?</summary>
+  <p>Kalau BKN mengubah halaman Profile, tombol bisa berhenti. Panel di kanan bawah akan menulis langkah mana yang gagal, dan sisanya bisa diisi manual. Cek halaman ini untuk versi terbaru.</p></details>
+ <details><summary>Setelah selesai, apa yang perlu dilakukan?</summary>
+  <p>Hapus favorit/bookmark "Bantu Ubah Biodata Diri" (klik kanan di bar Favorit/Bookmark "Bantu Ubah Biodata Diri" → Hapus), karena isinya memuat data pribadi Anda.</p></details>
+
+ <h2>Arti pesan di panel</h2>
+ <table class="arti">
+  <tr><th>Semua kolom terisi</th><td>Periksa isian sebentar, lalu klik Simpan Biodata.</td></tr>
+  <tr><th>Masih kosong: …</th><td>Kolom yang disebut belum terisi. Isi manual sebelum menyimpan.</td></tr>
+  <tr><th>… tidak ada di daftar, diisi manual</th><td>Nama kecamatan/kelurahan tidak ada di daftar SSCASN, jadi ditulis di kolom manual. Periksa ejaannya.</td></tr>
+  <tr><th>Berhenti: …</th><td>Ada langkah yang gagal. Isi sisanya manual, atau klik tombolnya sekali lagi.</td></tr>
+  <tr><th>BERHASIL: biodata tersimpan</th><td>Selesai. Hapus tombol dari bar Favorit/Bookmark.</td></tr>
+  <tr><th>Server menolak (401/403)</th><td>Server SSCASN menolak penyimpanan. Logout, tutup tab SSCASN lain, login lagi, lalu coba sekali lagi. Jika tetap gagal, laporkan ke helpdesk SSCASN beserta screenshot panel.</td></tr>
+  <tr><th>Server mengalihkan ke halaman login</th><td>Server tidak mengenali sesi Anda. Login ulang, pastikan SSCASN hanya terbuka di satu tab dan satu perangkat.</td></tr>
+  <tr><th>Server mengirim halaman, bukan data</th><td>Kemungkinan permintaan diblokir sistem keamanan situs. Coba lagi nanti; jika berulang, laporkan ke helpdesk SSCASN beserta screenshot panel (termasuk "Isi jawaban").</td></tr>
+  <tr><th>Tidak ada jawaban server</th><td>Koneksi putus atau server sibuk. Coba lagi saat jam sepi.</td></tr>
+ </table>
+
+ <h2>Cara memeriksa keamanannya</h2>
+ <ol>
+  <li><b>Uji tanpa internet.</b> Setelah halaman ini terbuka, matikan Wi-Fi/data, lalu isi form dan klik Buat Tombol. Kalau tombol tetap jadi, berarti halaman ini memang tidak mengirim data Anda ke mana pun.</li>
+  <li><b>Baca isi tombolnya.</b> Kode di bagian "Lihat isi tombol" di bawah adalah kode yang benar-benar dipakai untuk membuat tombol Anda; yang diganti hanya tulisan <code>__DATA__</code> dengan data Anda.
+   Kode yang sama juga ada di GitHub (berkas <code>isi-biodata.js</code>) beserta riwayat semua perubahannya.</li>
+  <li><b>Pastikan alamatnya benar.</b> Halaman alat ini hanya diterbitkan di <code>dobrevbruh.github.io/bantu-ubah-isi-biodata-diri</code>. Panel tombol juga menuliskan alamat sumber dan nomor versinya.</li>
+ </ol>
+ <p class="kecil">Menemukan masalah? Laporkan lewat tab <a href="https://github.com/dobrevbruh/bantu-ubah-isi-biodata-diri/issues" target="_blank" rel="noopener">Issues di GitHub</a>.
+  Laporan di sana bisa dilihat publik, jadi <b>jangan</b> sertakan NIK, alamat, nomor HP, atau screenshot yang memperlihatkan data pribadi.</p>
+
+ <h2>Lihat isi tombol</h2>
+ <details><summary>Tampilkan kode tombol (bisa dibaca)</summary>
+  <pre id="lihatKode"></pre>
+ </details>
+</div>
+
+<footer>Versi 1.0.1-20261126 · dibuat oleh dobrevbruh dengan bantuan AI (Claude dari Anthropic) · <a href="https://github.com/dobrevbruh/bantu-ubah-isi-biodata-diri" target="_blank" rel="noopener">kode sumber</a> · lisensi MIT · tidak berafiliasi dengan BKN</footer>
+
+</div>
+<script type="text/plain" id="kodeTombol">
+/*
+ * Alat Bantu Ubah/Isi Biodata Diri — kode tombol favorit/bookmark untuk SSCASN
+ * Versi 1.0.1-20261126 · dibuat oleh dobrevbruh · lisensi MIT
+ * Diterbitkan di: https://dobrevbruh.github.io/bantu-ubah-isi-biodata-diri/
+ *
+ * Alat bantu TIDAK RESMI, tidak berafiliasi dengan BKN.
+ *
+ * Kode ini adalah isi tombol "Bantu Ubah Biodata Diri". Halaman index.html
+ * memakai teks kode ini apa adanya; satu-satunya yang diganti adalah
+ * tulisan __DATA__ di bawah, yang diganti dengan data yang Anda ketik
+ * di halaman itu.
+ *
+ * Yang dilakukan kode ini, hanya di halaman Profile daftar-sscasn.bkn.go.id:
+ *   1. Membuka "Form Perubahan Biodata" bila belum terbuka.
+ *   2. Mengisi kolom-kolom form dengan data Anda.
+ *   3. Memilih provinsi, kab/kota, kecamatan, kelurahan satu per satu
+ *      (daftarnya dimuat langsung oleh SSCASN, sama seperti saat Anda
+ *      memilih dropdown secara manual).
+ *   4. Menampilkan panel kecil di kanan bawah berisi hasilnya.
+ *   5. Saat ANDA menekan "Simpan Biodata", menampilkan jawaban server
+ *      SSCASN di panel itu.
+ *
+ * Yang TIDAK dilakukan kode ini:
+ *   - Tidak menekan tombol Simpan Biodata.
+ *   - Tidak meminta atau membaca NIK, password, CAPTCHA, atau kode MFA.
+ *   - Tidak mengirim data ke mana pun selain form SSCASN di layar Anda.
+ *   - Tidak menyimpan apa pun setelah halaman ditutup.
+ */
+(async function () {
+  var VERSI = "1.0.1-20261126";
+  var D = __DATA__; /* data Anda, diisi oleh halaman pembuat tombol */
+
+  /* ---------- Panel info di kanan bawah ---------- */
+  var panel = document.getElementById("isiSscasnPanel");
+  if (!panel) {
+    panel = document.createElement("div");
+    panel.id = "isiSscasnPanel";
+    panel.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:2147483647;width:380px;max-height:60vh;overflow:auto;" +
+      "background:#fff;border:2px solid #1f6fa8;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.25);" +
+      "font:13px/1.45 Segoe UI,Arial,sans-serif;color:#222;padding:12px 14px;white-space:pre-wrap;";
+    var tutup = document.createElement("button");
+    tutup.textContent = "✕";
+    tutup.title = "Tutup";
+    tutup.style.cssText = "float:right;border:0;background:none;font-size:16px;cursor:pointer;color:#555;";
+    tutup.onclick = function () { panel.remove(); };
+    panel.appendChild(tutup);
+    var isi = document.createElement("div");
+    isi.id = "isiSscasnLog";
+    panel.appendChild(isi);
+    document.body.appendChild(panel);
+  }
+  var logEl = document.getElementById("isiSscasnLog");
+  /* t boleh berupa teks biasa, atau daftar potongan: teks biasa dan {b: "teks tebal"} */
+  function log(t, warna) {
+    var p = document.createElement("div");
+    (Array.isArray(t) ? t : [t]).forEach(function (bag) {
+      if (bag && typeof bag === "object") { var b = document.createElement("b"); b.textContent = bag.b; p.appendChild(b); }
+      else p.appendChild(document.createTextNode(bag));
+    });
+    if (warna) p.style.color = warna;
+    logEl.appendChild(p);
+    panel.scrollTop = panel.scrollHeight;
+  }
+  /* Pengingat menghapus tombol favorit/bookmark karena isinya data pribadi */
+  function logHapus() {
+    log(["\u26A0 Hapus favorit/bookmark ", { b: "\"Bantu Ubah Biodata Diri\"" }, " (klik kanan di bar Favorit/Bookmark ",
+         { b: "\"Bantu Ubah Biodata Diri\"" }, " \u2192 ", { b: "Hapus" }, ") apabila data sudah benar dan disimpan."], "#a04000");
+  }
+  logEl.textContent = "";
+  log("Alat Bantu Ubah/Isi Biodata Diri v" + VERSI + " (tidak resmi dan tidak berafiliasi dengan BKN)", "#1f6fa8");
+  log("Sumber: dobrevbruh.github.io/bantu-ubah-isi-biodata-diri", "#777");
+
+  /* ---------- Pastikan ini halaman Profile SSCASN ---------- */
+  if (location.host !== "daftar-sscasn.bkn.go.id" && !window.__ujiSscasn) {
+    log("Buka halaman Profile di daftar-sscasn.bkn.go.id dulu, lalu klik lagi.", "#c0392b");
+    return;
+  }
+  var el = document.querySelector('[ng-controller="profileController"]');
+  if (!window.angular || !el) {
+    log("Halaman Profile belum termuat penuh. Tunggu sebentar lalu klik lagi.", "#c0392b");
+    return;
+  }
+  /* Form SSCASN dibuat dengan AngularJS; "s" adalah data form di halaman itu */
+  var s = angular.element(el).scope();
+  if (!s || !s.data || s.loadingBiodata) {
+    log("Data profil belum termuat. Tunggu sebentar lalu klik lagi.", "#c0392b");
+    return;
+  }
+
+  /* ---------- Alat bantu ---------- */
+  /* Mengubah isian form lalu meminta halaman memperbarui tampilannya */
+  function terapkan(fn) {
+    if (s.$root.$$phase) { fn(); } else { s.$apply(fn); }
+  }
+  function jeda(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  /* Menunggu daftar wilayah selesai dimuat oleh SSCASN (maks. 20 detik) */
+  async function tunggu(cek, nama, batasMs) {
+    var mulai = Date.now();
+    batasMs = batasMs || 20000;
+    while (Date.now() - mulai < batasMs) {
+      try { if (cek()) return true; } catch (e) {}
+      await jeda(150);
+    }
+    throw new Error("Terlalu lama menunggu daftar " + nama + " dimuat.");
+  }
+  function ada(x) { return x != null && String(x).trim() !== ""; }
+  function norm(x) { return String(x == null ? "" : x).toUpperCase().replace(/\s+/g, " ").trim(); }
+  function dasar(x) { return norm(x).replace(/\s*\(.*?\)\s*/g, " ").replace(/^(KABUPATEN|KAB\.?|KOTA)\s+/, "").trim(); }
+  function namaItem(it) {
+    if (it == null) return "";
+    if (typeof it !== "object") return it;
+    return it.nama != null ? it.nama : (it.name != null ? it.name : (it.label != null ? it.label : ""));
+  }
+  /* Mencari nama di daftar SSCASN: cocok persis dulu, lalu cocok tanpa "(KAB)"/"(KOTA)" bila hanya ada satu */
+  function cari(daftar, target) {
+    daftar = daftar || [];
+    var t = norm(target), b = dasar(target), i, kandidat = [];
+    for (i = 0; i < daftar.length; i++) if (norm(namaItem(daftar[i])) === t) return { item: daftar[i] };
+    for (i = 0; i < daftar.length; i++) if (dasar(namaItem(daftar[i])) === b) kandidat.push(daftar[i]);
+    if (kandidat.length === 1) return { item: kandidat[0] };
+    if (kandidat.length > 1) {
+      var jenis = /KOTA/.test(t) ? "KOTA" : (/KAB/.test(t) ? "KAB" : "");
+      var saring = kandidat.filter(function (x) { return jenis && norm(namaItem(x)).indexOf(jenis) >= 0; });
+      if (saring.length === 1) return { item: saring[0] };
+      return { ganda: kandidat.map(namaItem) };
+    }
+    return {};
+  }
+  function pilihWajib(daftar, target, nama) {
+    var h = cari(daftar, target);
+    if (h.item) return h.item;
+    if (h.ganda) throw new Error("\"" + target + "\" cocok dengan beberapa pilihan " + nama + ": " + h.ganda.join(", ") + ". Buat ulang tombolnya.");
+    throw new Error("\"" + target + "\" tidak ditemukan di daftar " + nama + ".");
+  }
+
+  /* Memilih kecamatan & kelurahan; bila tidak ada di daftar, diisi di kolom manual */
+  async function isiKecKel(jenis, kec, kel) {
+    var K = jenis === "Ktp" ? { kecL: "kecamatanKtps", kelL: "kelurahanKtps", kecLoad: "kecamatanKtp", kelLoad: "kelurahanKtp",
+                                kecId: "alamatKtpKecamatanId", kelId: "alamatKtpKelurahanId", kecTx: "alamatKtpKecamatan", kelTx: "alamatKtpKelurahan", label: "KTP" }
+                            : { kecL: "kecamatanDomisilis", kelL: "kelurahanDomisilis", kecLoad: "kecamatanDomisili", kelLoad: "kelurahanDomisili",
+                                kecId: "alamatDomisiliKecamatanId", kelId: "alamatDomisiliKelurahanId", kecTx: "alamatDomisiliKecamatan", kelTx: "alamatDomisiliKelurahan", label: "domisili" };
+    if (!ada(kec)) return "";
+    await tunggu(function () { return !s.loading[K.kecLoad]; }, "kecamatan " + K.label);
+    var hk = cari(s[K.kecL], kec);
+    if (!hk.item) {
+      terapkan(function () { s.data[K.kecId] = null; });
+      terapkan(function () { s.data[K.kecTx] = norm(kec); if (ada(kel)) s.data[K.kelTx] = norm(kel); });
+      return norm(kec) + " / " + (ada(kel) ? norm(kel) : "-") + " (tidak ada di daftar, diisi manual)";
+    }
+    terapkan(function () { s.data[K.kecId] = null; });
+    terapkan(function () { s.data[K.kecId] = hk.item; });
+    terapkan(function () { s.data[K.kecTx] = namaItem(hk.item); });
+    if (!ada(kel)) return namaItem(hk.item);
+    await tunggu(function () { return !s.loading[K.kelLoad]; }, "kelurahan " + K.label);
+    var hl = cari(s[K.kelL], kel);
+    if (!hl.item) {
+      terapkan(function () { s.data[K.kelId] = null; s.data[K.kelTx] = norm(kel); });
+      return namaItem(hk.item) + " / " + norm(kel) + " (kelurahan tidak ada di daftar, diisi manual)";
+    }
+    terapkan(function () { s.data[K.kelId] = hl.item; s.data[K.kelTx] = namaItem(hl.item); });
+    return namaItem(hk.item) + " / " + namaItem(hl.item);
+  }
+
+  var LABEL = { namaIjazah: "Nama Sesuai Ijazah", gelarDepan: "Gelar Depan", gelarBelakang: "Gelar Belakang", tempatLahirIjazah: "Tempat Lahir Ijazah",
+    tempatLahirKTP: "Tempat Lahir KTP", jenisDisabilitas: "Jenis Disabilitas", linkDisabilitas: "Link Video Disabilitas", agama: "Agama",
+    statusPerkawinan: "Status Perkawinan", jenisKelamin: "Jenis Kelamin", noTelp: "No. Telepon", noHp: "No. Ponsel", email: "Email",
+    alamatKtp: "Alamat KTP", alamatKtpProvinsi: "Provinsi KTP", alamatKtpKabupaten: "Kab/Kota KTP", alamatDomisili: "Alamat Domisili",
+    alamatDomisiliProvinsi: "Provinsi Domisili", alamatDomisiliKabupaten: "Kab/Kota Domisili" };
+
+  try {
+    /* 1. Buka form ubah biodata bila belum terbuka */
+    if (s.biodataMode !== "edit") {
+      terapkan(function () { s.ubahBiodata(); });
+      log("• Form Ubah Biodata dibuka");
+    }
+
+    /* 2. Isian biasa; yang dikosongkan di halaman pembuat dibiarkan apa adanya */
+    var disab = null;
+    if (ada(D.jenisDisabilitas)) {
+      disab = cari(s.jenisDisabilitases, D.jenisDisabilitas).item || null;
+      if (!disab && /^NON/i.test(D.jenisDisabilitas)) (s.jenisDisabilitases || []).forEach(function (x) { if (x && String(x.id) === "0") disab = x; });
+      if (!disab) log("Jenis disabilitas \"" + D.jenisDisabilitas + "\" tidak ditemukan, pilih manual.", "#c0392b");
+    }
+    terapkan(function () {
+      if (ada(D.gelarDepan)) s.data.gelarDepan = D.gelarDepan;
+      if (ada(D.gelarBelakang)) s.data.gelarBelakang = D.gelarBelakang;
+      if (disab) s.data.jenisDisabilitas = disab;
+      if (ada(D.agama)) s.data.agama = String(D.agama);
+      if (ada(D.statusPerkawinan)) s.data.statusPerkawinan = String(D.statusPerkawinan);
+      if (ada(D.noTelp)) s.data.noTelp = D.noTelp;
+      if (ada(D.noHp)) s.data.noHp = D.noHp;
+      if (ada(D.alamatKtp)) s.data.alamatKtp = D.alamatKtp;
+      if (D.samaKtp && ada(D.alamatKtp)) s.data.alamatDomisili = D.alamatKtp;
+      else if (ada(D.alamatDomisili)) s.data.alamatDomisili = D.alamatDomisili;
+    });
+    log("• Isian umum terisi");
+
+    /* 3. Alamat KTP: provinsi & kab/kota sudah dikunci Dukcapil, jadi hanya kecamatan & kelurahan */
+    if (ada(D.ktpKecamatan)) {
+      if (!s.data.alamatKtpKabupaten) {
+        log("Kab/Kota KTP di akun masih kosong, kecamatan & kelurahan KTP diisi manual.", "#c0392b");
+      } else {
+        log("• Alamat KTP: " + (await isiKecKel("Ktp", D.ktpKecamatan, D.ktpKelurahan)));
+      }
+    }
+
+    /* 4. Alamat domisili: negara -> provinsi -> kab/kota -> kecamatan -> kelurahan */
+    var dom = D.samaKtp ? {
+      provinsi: namaItem(s.data.alamatKtpProvinsi), kabupaten: namaItem(s.data.alamatKtpKabupaten),
+      kecamatan: D.ktpKecamatan, kelurahan: D.ktpKelurahan
+    } : { provinsi: D.domProvinsi, kabupaten: D.domKabupaten, kecamatan: D.domKecamatan, kelurahan: D.domKelurahan };
+    if (ada(dom.provinsi)) {
+      terapkan(function () { s.negaraDomisili = null; });
+      terapkan(function () { s.negaraDomisili = "P"; });
+      await tunggu(function () { return !s.loading.provinsi && s.provinsis && s.provinsis.length; }, "provinsi domisili");
+      var pv = pilihWajib(s.provinsis, dom.provinsi, "provinsi domisili");
+      terapkan(function () { s.data.alamatDomisiliProvinsi = pv; });
+      var ket = namaItem(pv);
+      if (ada(dom.kabupaten)) {
+        await tunggu(function () { return !s.loading.kabupaten && s.kabupatens && s.kabupatens.length; }, "kab/kota domisili");
+        await jeda(200);
+        await tunggu(function () { return !s.loading.kabupaten; }, "kab/kota domisili");
+        var kb = pilihWajib(s.kabupatens, dom.kabupaten, "kab/kota domisili");
+        terapkan(function () { s.data.alamatDomisiliKabupaten = kb; });
+        ket += " / " + namaItem(kb);
+        if (ada(dom.kecamatan)) ket += " / " + (await isiKecKel("Domisili", dom.kecamatan, dom.kelurahan));
+      }
+      log("• Alamat domisili: " + ket);
+    }
+
+    /* 5. Periksa kolom wajib yang masih kosong */
+    await jeda(300);
+    terapkan(function () {});
+    var f = s.biodataForm, kosong = [];
+    if (f && f.$error && f.$error.required) {
+      f.$error.required.forEach(function (x) { if (x && x.$name) kosong.push(LABEL[x.$name] || x.$name); });
+    }
+    if (kosong.length) {
+      log("Masih kosong: " + kosong.join(", ") + ". Isi manual sebelum menyimpan.", "#c0392b");
+    } else {
+      log(["Semua kolom terisi. Periksa sebentar, lalu klik ", { b: "Simpan Biodata" }, " manual."], "#1e8449");
+      logHapus();
+    }
+    var btn = document.querySelector('[ng-click="simpanBiodata()"]');
+    if (btn) btn.scrollIntoView({ behavior: "smooth", block: "center" });
+  } catch (err) {
+    log("Berhenti: " + (err && err.message ? err.message : err), "#c0392b");
+    log("Isi sisanya secara manual, atau klik tombol favorit/bookmark ini sekali lagi.");
+  }
+
+  /* ---------- Pemantau: saat ANDA menekan Simpan Biodata, tampilkan jawaban server di panel ----------
+   * Hanya membaca jawaban SSCASN untuk permintaan simpan biodata, lalu menuliskannya di panel.
+   * Tidak mengirim apa pun ke mana pun. Hilang begitu halaman ditutup atau dimuat ulang. */
+  if (!window.__sscasnPantau) {
+    window.__sscasnPantau = true;
+    var asliOpen = XMLHttpRequest.prototype.open, asliSend = XMLHttpRequest.prototype.send;
+    XMLHttpRequest.prototype.open = function (m, u) { this.__m = m; this.__u = String(u || ""); return asliOpen.apply(this, arguments); };
+    XMLHttpRequest.prototype.send = function () {
+      var x = this;
+      if (/post/i.test(x.__m || "") && /profile\/biodata(\?|$)/.test(x.__u)) {
+        var t0 = Date.now();
+        x.addEventListener("loadend", function () {
+          var st = x.status, url = x.responseURL || "", tipe = "", teks = "";
+          try { tipe = x.getResponseHeader("content-type") || ""; } catch (e) {}
+          try { teks = String(x.responseText || ""); } catch (e) {}
+          var json = null;
+          try { json = JSON.parse(teks); } catch (e) {}
+          var potong = teks.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ")
+            .replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 300);
+          var jam = new Date().toLocaleTimeString("id-ID");
+          log("— Hasil Simpan (" + jam + ", " + (Date.now() - t0) + " ms) —", "#1f6fa8");
+          log("Status HTTP: " + st + (tipe ? " | " + tipe.split(";")[0] : ""));
+          if (url) log("Alamat akhir: " + url.replace(/^https?:\/\/[^/]+/, ""));
+          if (json && json.success) {
+            log("BERHASIL: biodata tersimpan.", "#1e8449");
+            logHapus();
+          } else if (json) {
+            log("Ditolak dengan pesan: " + (json.message || JSON.stringify(json).slice(0, 200)), "#c0392b");
+          } else if (st === 0) {
+            log("Tidak ada jawaban server (koneksi putus / waktu habis).", "#c0392b");
+          } else if (st === 401 || st === 403) {
+            log("Server menolak (" + st + "). Penyebabnya bisa sesi, token keamanan, atau firewall.", "#c0392b");
+          } else if (/\/login/.test(url)) {
+            log("Server mengalihkan ke halaman login: server tidak mengenali sesi Anda.", "#c0392b");
+          } else {
+            log("Server mengirim halaman, bukan data. Kemungkinan diblokir firewall situs.", "#c0392b");
+          }
+          if (!json && potong) log("Isi jawaban: " + potong);
+          if (!(json && json.success)) log("Simpan screenshot panel ini. Berguna saat melapor ke helpdesk SSCASN.");
+        });
+      }
+      return asliSend.apply(this, arguments);
+    };
+  }
+  log("(Pemantau Simpan aktif: hasil Simpan Biodata akan muncul di panel ini.)", "#777");
+})();
+</script>
+<script>
+var TEMPLATE = document.getElementById("kodeTombol").textContent.replace(/^\s+|\s+$/g, "");
+document.getElementById("lihatKode").textContent = TEMPLATE;
+var POLA_GELAR = /^[A-Za-z0-9 .,'\/()\-]+$/;
+var POLA_ALAMAT = /^[A-Za-z0-9 .,'\/()#:&+_\-]+$/;
+var LS = new RegExp(String.fromCharCode(0x2028), "g"), PS = new RegExp(String.fromCharCode(0x2029), "g");
+function $(id){return document.getElementById(id);}
+function nilai(id){return $(id).value.replace(/\s+/g," ").trim();}
+function kolomDari(el){return el.closest(".kolom");}
+
+/* Cek satu kolom: kosong (wajib), salah pola, atau terisi */
+function cekKolom(k){
+ var el=k.querySelector("input[type=text]:not(:disabled),textarea")||k.querySelector("select"); if(!el||el.disabled) return true;
+ var g=k.querySelector(".galat"); if(g) g.remove();
+ k.classList.remove("kosong","isi");
+ if(k.hasAttribute("data-dom") && $("samaKtp").checked) return true;
+ var v=(el.value||"").replace(/\s+/g," ").trim(), pesan="";
+ if(!v){ if(k.hasAttribute("data-wajib")){k.classList.add("kosong");return false;} return true; }
+ if(k.hasAttribute("data-angka") && !/^[0-9]{1,13}$/.test(v)) pesan="Hanya angka, maks. 13 karakter";
+ else if((el.id==="gelarDepan"||el.id==="gelarBelakang") && !POLA_GELAR.test(v)) pesan="Hanya huruf, angka, spasi dan . , ' / ( ) -";
+ else if(k.hasAttribute("data-alamat")){ var ins=k.querySelectorAll("input[type=text],textarea");
+   for(var i=0;i<ins.length;i++){var w=ins[i].value.replace(/\s+/g," ").trim(); if(w&&!POLA_ALAMAT.test(w)) pesan="Ada karakter yang tidak diterima SSCASN. Gunakan huruf, angka, spasi dan . , ' / ( ) # : & + _ -";} }
+ if(pesan){k.classList.add("kosong");var s=document.createElement("span");s.className="galat";s.textContent=pesan;k.appendChild(s);return false;}
+ k.classList.add("isi"); return true;
+}
+function cekSemua(){var ok=true;document.querySelectorAll("#f .kolom").forEach(function(k){if(!cekKolom(k))ok=false;});return ok;}
+document.querySelectorAll("#f .kolom").forEach(function(k){
+ k.addEventListener("input",function(){cekKolom(k);}); k.addEventListener("change",function(){cekKolom(k);});});
+$("setujuKetentuan").addEventListener("change",function(){ if(this.checked){ var ks=$("kotakSetuju"); ks.classList.remove("kosong"); var g=ks.querySelector(".galat"); if(g) g.remove(); } });
+$("samaKtp").addEventListener("change",function(){ $("domisiliBlok").style.display=this.checked?"none":""; cekSemua(); });
+$("f").addEventListener("reset",function(){ setTimeout(function(){ var ks=$("kotakSetuju"); ks.classList.remove("kosong"); var g=ks.querySelector(".galat"); if(g) g.remove(); $("domisiliBlok").style.display=""; $("hasil").style.display="none"; cekSemua(); },0); });
+cekSemua();
+
+$("f").addEventListener("submit",function(ev){
+ ev.preventDefault();
+ var ok=cekSemua();
+ var urut=[["ktpKelurahan","ktpKecamatan","Isi kecamatan bila kelurahan diisi."]];
+ if(!$("samaKtp").checked) urut.push(["domKelurahan","domKecamatan","Isi kecamatan bila kelurahan diisi."]);
+ urut.forEach(function(u){ if(nilai(u[0])&&!nilai(u[1])){ var k=kolomDari($(u[1])); k.classList.add("kosong");
+   var s=document.createElement("span");s.className="galat";s.textContent=u[2];k.appendChild(s); ok=false; } });
+ var ks=$("kotakSetuju"); var gs=ks.querySelector(".galat"); if(gs) gs.remove(); ks.classList.remove("kosong");
+ if(!$("setujuKetentuan").checked){ ks.classList.add("kosong"); var e=document.createElement("span"); e.className="galat";
+   e.textContent="Centang persetujuan ini sebelum membuat tombol."; ks.appendChild(e); ok=false; }
+ if(!ok){var s=document.querySelector(".kolom.kosong,.setuju.kosong");if(s)s.scrollIntoView({block:"center",behavior:"smooth"});return;}
+ var dis=$("jenisDisabilitas").value;
+ var D={gelarDepan:nilai("gelarDepan"),gelarBelakang:nilai("gelarBelakang"),jenisDisabilitas:dis==="__sendiri"?"":dis,
+  agama:$("agama").value,statusPerkawinan:$("statusPerkawinan").value,noTelp:nilai("noTelp"),noHp:nilai("noHp"),
+  alamatKtp:nilai("alamatKtp"),ktpKecamatan:nilai("ktpKecamatan").toUpperCase(),ktpKelurahan:nilai("ktpKelurahan").toUpperCase(),
+  samaKtp:$("samaKtp").checked};
+ if(!D.samaKtp){D.alamatDomisili=nilai("alamatDomisili");D.domProvinsi=nilai("domProvinsi").toUpperCase();
+  var kn=nilai("domKabNama").toUpperCase().replace(/^(KABUPATEN|KAB\.?|KOTA)\s+/,"").replace(/\s*\((KAB|KOTA)\)$/,"");
+  D.domKabupaten=kn?kn+" ("+$("domKabJenis").value+")":"";D.domKecamatan=nilai("domKecamatan").toUpperCase();D.domKelurahan=nilai("domKelurahan").toUpperCase();}
+ var dataJson=JSON.stringify(D).replace(/</g,"\\u003c").replace(LS,"\\u2028").replace(PS,"\\u2029");
+ var kode=TEMPLATE.replace("var D = __DATA__;",function(){return "var D = "+dataJson+";";});
+ var href="javascript:"+encodeURIComponent("void "+kode);
+ $("bm").setAttribute("href",href); $("kodeUrl").value=href;
+ var AG={"1":"Islam","2":"Kristen","3":"Katholik","4":"Hindu","5":"Buddha","6":"Konghucu","7":"Kepercayaan Terhadap Tuhan YME"};
+ var ST={"0":"Belum Kawin","1":"Kawin","2":"Janda / Duda"};
+ var r=[["Gelar Depan / Belakang Ijazah",D.gelarDepan+" / "+D.gelarBelakang],
+  ["Jenis Disabilitas",D.jenisDisabilitas||"(pilih manual di SSCASN)"],["Agama",AG[D.agama]],["Status Perkawinan",ST[D.statusPerkawinan]],
+  ["No. Telepon",D.noTelp],["No. Ponsel",D.noHp||"(tidak diubah)"],
+  ["Alamat KTP",[D.alamatKtp,D.ktpKecamatan&&("Kec. "+D.ktpKecamatan),D.ktpKelurahan&&("Kel. "+D.ktpKelurahan)].filter(Boolean).join(" — ")],
+  ["Alamat Domisili",D.samaKtp?"Sama dengan alamat KTP":[D.alamatDomisili,"Dalam Negeri",D.domProvinsi,D.domKabupaten,D.domKecamatan&&("Kec. "+D.domKecamatan),D.domKelurahan&&("Kel. "+D.domKelurahan)].filter(Boolean).join(" — ")],
+  ["Tidak diubah","Nama, tempat & tanggal lahir, jenis kelamin, email, pasfoto"]];
+ var t=$("ringkas"); t.textContent="";
+ r.forEach(function(x){var tr=document.createElement("tr");var th=document.createElement("th");th.textContent=x[0];var td=document.createElement("td");td.textContent=x[1];tr.appendChild(th);tr.appendChild(td);t.appendChild(tr);});
+ $("hasil").style.display="block"; $("hasil").scrollIntoView({behavior:"smooth"});
+});
+$("btnSalin").addEventListener("click",function(){var t=$("kodeUrl"),b=this;t.select();
+ try{navigator.clipboard.writeText(t.value);}catch(e){document.execCommand("copy");}
+ b.textContent="Tersalin";setTimeout(function(){b.textContent="Salin";},1500);});
+</script>
+</body></html>
