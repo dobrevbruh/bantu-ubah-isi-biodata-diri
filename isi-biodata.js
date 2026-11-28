@@ -1,6 +1,6 @@
 /*
  * Alat Bantu Ubah/Isi Biodata Diri — kode tombol favorit/bookmark untuk SSCASN
- * Versi 1.0.1-20261126 · dibuat oleh dobrevbruh · lisensi MIT
+ * Versi 1.0.2-20261128 · dibuat oleh dobrevbruh · lisensi MIT
  * Diterbitkan di: https://dobrevbruh.github.io/bantu-ubah-isi-biodata-diri/
  *
  * Alat bantu TIDAK RESMI, tidak berafiliasi dengan BKN.
@@ -27,7 +27,7 @@
  *   - Tidak menyimpan apa pun setelah halaman ditutup.
  */
 (async function () {
-  var VERSI = "1.0.1-20261126";
+  var VERSI = "1.0.2-20261128";
   var D = __DATA__; /* data Anda, diisi oleh halaman pembuat tombol */
 
   /* ---------- Panel info di kanan bawah ---------- */

@@ -7,6 +7,14 @@ Format versi: `utama.fitur.perbaikan-TahunBulanTanggal`, misalnya `1.0.0-2026112
 - **perbaikan** naik untuk perbaikan kecil (salah ketik, bug kecil).
 - Bila angka yang lebih kiri naik, angka di kanannya kembali ke 0. Bagian tanggal selalu tanggal rilis.
 
+## 1.0.2-20261128
+
+- Cara pakai (halaman alat dan README): langkah `Ctrl`+`Shift`+`B` kini bersyarat. Tombol pintas itu cukup ditekan
+  bila bar Favorit/Bookmark belum tampil; bila sudah tampil, langkah ini dilewati, karena menekannya lagi akan menyembunyikan bar Favorit/Bookmark.
+- Kotak "Tombol Anda sudah siap" dan video tutorial disesuaikan.
+- Cara kerja tombol tidak berubah.
+- Status: sudah diuji di situs SSCASN asli per 28 November 2026.
+
 ## 1.0.1-20261126
 
 - Cara pakai (halaman alat dan README): tambah langkah klik **Ubah Biodata Diri** untuk masuk mode ubah,

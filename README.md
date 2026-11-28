@@ -37,7 +37,8 @@ atau [buka file videonya](https://dobrevbruh.github.io/bantu-ubah-isi-biodata-di
 1. Buka https://dobrevbruh.github.io/bantu-ubah-isi-biodata-diri/ di Edge atau Chrome.
 2. Isi form sesuai data Anda. Susunannya sama dengan form di SSCASN.
 3. Centang persetujuan *Ketentuan penggunaan dan penafian*, klik **Buat Tombol**, lalu periksa tabel "Data yang akan diisi".
-4. Tampilkan bar Favorit/Bookmark dengan `Ctrl`+`Shift`+`B`.
+4. Pastikan bar Favorit/Bookmark tampil di bawah kolom alamat. Kalau belum tampil, tekan `Ctrl`+`Shift`+`B`.
+   Kalau sudah tampil, lewati langkah ini, karena menekannya lagi akan menyembunyikan bar Favorit/Bookmark.
 5. Seret tombol hijau **Bantu Ubah Biodata Diri** ke bar Favorit/Bookmark. Kalau tidak bisa diseret, klik **Salin**,
    tekan `Ctrl`+`Shift`+`O`, tambahkan favorit/bookmark baru, lalu tempel hasil salinan di kolom URL.
 
@@ -139,6 +140,7 @@ dan pesan yang muncul di panel.
 
 | Versi | Tanggal | Terakhir dicoba berhasil di SSCASN asli |
 |---|---|---|
+| 1.0.2-20261128 | 28 November 2026 | 28 November 2026 |
 | 1.0.1-20261126 | 26 November 2026 | 26 November 2026 |
 | 1.0.0-20261126 | 26 November 2026 | 26 November 2026 |
 

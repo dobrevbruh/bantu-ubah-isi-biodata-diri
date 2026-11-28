@@ -101,7 +101,7 @@
 <div class="atas">
  <div><h1>Alat Bantu Ubah/Isi Biodata Diri</h1>
   <p>Alat bantu tidak resmi untuk mengisi Form Perubahan Biodata di SSCASN dengan sekali klik.</p></div>
- <div class="versi">Versi 1.0.1-20261126 · dibuat oleh <a href="https://github.com/dobrevbruh" target="_blank" rel="noopener">dobrevbruh</a><br>
+ <div class="versi">Versi 1.0.2-20261128 · dibuat oleh <a href="https://github.com/dobrevbruh" target="_blank" rel="noopener">dobrevbruh</a><br>
   <a href="https://github.com/dobrevbruh/bantu-ubah-isi-biodata-diri" target="_blank" rel="noopener">Kode sumber di GitHub</a> · Lisensi MIT</div>
 </div>
 
@@ -120,7 +120,7 @@
 </div>
 
 <!-- STATUS UJI: ubah baris di bawah ini setiap kali tombol diuji ulang di situs SSCASN asli -->
-<div class="status lulus"><b>Status uji:</b> sudah diuji di situs SSCASN asli per 26 November 2026.</div>
+<div class="status lulus"><b>Status uji:</b> sudah diuji di situs SSCASN asli per 28 November 2026.</div>
 
 <div class="carapakai">
  <div class="cp-kepala"><b>Cara pakai</b> · Yang dibutuhkan: laptop/PC dengan Edge atau Chrome, dan akun SSCASN yang sudah bisa login. Tidak ada yang perlu diunduh atau dipasang.</div>
@@ -129,7 +129,7 @@
    <ol>
     <li>Isi form di bawah sesuai data Anda.</li>
     <li>Centang persetujuan <a href="#ketentuan">Ketentuan penggunaan</a>, klik <b>Buat Tombol</b>, lalu periksa tabel "Data yang akan diisi".</li>
-    <li>Tampilkan bar Favorit/Bookmark dengan <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>.</li>
+    <li>Pastikan bar Favorit/Bookmark tampil di bawah kolom alamat. Kalau belum tampil, tekan <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>. Kalau sudah tampil, lewati langkah ini, karena menekannya lagi akan menyembunyikan bar Favorit/Bookmark.</li>
     <li>Seret tombol hijau <b>Bantu Ubah Biodata Diri</b> ke bar Favorit/Bookmark.</li>
    </ol></div>
   <div><h3><span>B</span>Mengisi biodata di SSCASN</h3>
@@ -289,7 +289,7 @@
   <h3 style="margin:0 0 6px;font-size:18px">Tombol Anda sudah siap</h3>
   <div class="seret">
    <a class="tombolfav" id="bm" href="#" onclick="alert('Jangan diklik di sini. Seret tombol ini ke bar Favorit/Bookmark.');return false;">Bantu Ubah Biodata Diri</a>
-   <small>Tampilkan bar Favorit/Bookmark (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>), lalu seret tombol hijau ini ke sana.</small>
+   <small>Seret tombol hijau ini ke bar Favorit/Bookmark. Bar belum tampil? Tekan <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>.</small>
    <div class="peringatan"><b>&#9888; Penting:</b> setelah biodata berhasil tersimpan dan terupdate, dan sebelum membagikan apa pun dari browser ini,
     hapus favorit/bookmark <b>"Bantu Ubah Biodata Diri"</b> (klik kanan di bar Favorit/Bookmark <b>"Bantu Ubah Biodata Diri"</b> &rarr; <b>Hapus</b>). Tombol ini berisi data pribadi Anda,
     jadi jangan pernah membagikannya ke orang lain.</div>
@@ -383,13 +383,13 @@
  </details>
 </div>
 
-<footer>Versi 1.0.1-20261126 · dibuat oleh dobrevbruh dengan bantuan AI (Claude dari Anthropic) · <a href="https://github.com/dobrevbruh/bantu-ubah-isi-biodata-diri" target="_blank" rel="noopener">kode sumber</a> · lisensi MIT · tidak berafiliasi dengan BKN</footer>
+<footer>Versi 1.0.2-20261128 · dibuat oleh dobrevbruh dengan bantuan AI (Claude dari Anthropic) · <a href="https://github.com/dobrevbruh/bantu-ubah-isi-biodata-diri" target="_blank" rel="noopener">kode sumber</a> · lisensi MIT · tidak berafiliasi dengan BKN</footer>
 
 </div>
 <script type="text/plain" id="kodeTombol">
 /*
  * Alat Bantu Ubah/Isi Biodata Diri — kode tombol favorit/bookmark untuk SSCASN
- * Versi 1.0.1-20261126 · dibuat oleh dobrevbruh · lisensi MIT
+ * Versi 1.0.2-20261128 · dibuat oleh dobrevbruh · lisensi MIT
  * Diterbitkan di: https://dobrevbruh.github.io/bantu-ubah-isi-biodata-diri/
  *
  * Alat bantu TIDAK RESMI, tidak berafiliasi dengan BKN.
@@ -416,7 +416,7 @@
  *   - Tidak menyimpan apa pun setelah halaman ditutup.
  */
 (async function () {
-  var VERSI = "1.0.1-20261126";
+  var VERSI = "1.0.2-20261128";
   var D = __DATA__; /* data Anda, diisi oleh halaman pembuat tombol */
 
   /* ---------- Panel info di kanan bawah ---------- */
